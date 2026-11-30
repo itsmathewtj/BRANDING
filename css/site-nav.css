@@ -38,3 +38,15 @@
 .site-header .brand-logo{display:block;width:180px;height:auto;max-height:44px;object-fit:contain}
 @media(max-width:760px){.site-header .brand-logo{width:155px;max-height:38px}}
 @media(max-width:410px){.site-header .brand-logo{width:128px;max-height:34px}}
+
+.site-header .site-wishlist-link{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:36px;height:40px;margin:0 4px;color:#e5233e;text-decoration:none;transition:transform .2s,color .2s}
+.site-header .site-wishlist-link svg{display:block;width:23px;height:23px;fill:currentColor;transition:transform .2s}
+.site-header .site-wishlist-link:hover{color:#bd1730;transform:translateY(-1px)}
+.site-header .site-wishlist-link:hover svg{transform:scale(1.12)}
+.site-header .mobile-wishlist-link{display:none}
+@media(max-width:760px){
+ .site-header .site-wishlist-link{display:none!important}
+ .site-header .mobile-wishlist-link{display:flex;min-height:48px;align-items:center;gap:11px;margin:0 0 10px;padding:0 2px;border-bottom:1px solid #e3e8ea;color:#30383b;font:600 14px/1 var(--sans);text-decoration:none}
+ .site-header .mobile-wishlist-link svg{width:20px;height:20px;fill:#e5233e;color:#e5233e}
+ .site-header .mobile-wishlist-link:hover{color:#087fa7}
+}

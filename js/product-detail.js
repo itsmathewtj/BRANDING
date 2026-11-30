@@ -41,6 +41,40 @@
   const related = category.products.filter((item) => item[0] !== slug).slice(0, 4);
   const relatedMarkup = related.map((item, index) => `<a class="pd-related-card" href="${productHref(categoryKey, item)}"><span>${String(index + 1).padStart(2, '0')} / ${esc(category.short)}</span><strong>${esc(item[1])}</strong><i aria-hidden="true">-&gt;</i></a>`).join('');
   const thumbMarkup = galleryImages.map((view, index) => `<button class="pd-gallery-thumb${index === 0 ? ' is-active' : ''}" type="button" data-view="${index}" data-local="${rootPath}img/${view.local}" data-fallback="${view.remote || ''}" data-label="${esc(galleryItem?.name || itemName)}" aria-label="View ${index + 1} of ${galleryImages.length} ${esc(galleryItem?.name || itemName)} images"><img src="${rootPath}img/${view.local}"${view.remote ? ` data-fallback="${view.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback"` : ''} alt=""></button>`).join('');
+  const promoItems = [
+    { title: 'Made to fit your brief', copy: 'Choose the format, materials and finish with our team.' },
+    { title: 'Proofed before production', copy: 'Review your artwork and approve the details before print.' },
+    { title: 'Delivery across the UAE', copy: 'Thoughtful production, with delivery arranged for your location.' }
+  ];
+  const promoMarkup = promoItems.map((promo, index) => {
+    const visual = galleryImages[index % galleryImages.length] || productImage;
+    return `<a class="pd-promo-card${index === 0 ? ' is-active' : ''}" href="${rootPath}contact.html" aria-hidden="${index === 0 ? 'false' : 'true'}"><img src="${rootPath}img/${visual.local}" alt=""><span class="pd-promo-label">STUDIO NOTE / 0${index + 1}</span><span class="pd-promo-copy"><b>${esc(promo.title)}</b><small>${esc(promo.copy)}</small></span><span class="pd-promo-mark" aria-hidden="true">&#8599;</span></a>`;
+  }).join('');
+  const ratingData = window.paperPressProductRatings?.[`${categoryKey}/${slug}`];
+  const sourceReviews = Array.isArray(ratingData?.reviews) ? ratingData.reviews : [];
+  const reviewScores = sourceReviews.map((review) => Number(review?.rating ?? review?.stars)).filter((score) => Number.isFinite(score) && score >= 1 && score <= 5);
+  const providedAverage = ratingData?.average == null ? NaN : Number(ratingData.average);
+  const providedCount = ratingData?.count == null ? NaN : Number(ratingData.count);
+  const ratingAverage = Number.isFinite(providedAverage) && providedAverage >= 0 && providedAverage <= 5
+    ? providedAverage
+    : reviewScores.length ? reviewScores.reduce((sum, score) => sum + score, 0) / reviewScores.length : NaN;
+  const ratingCount = Number.isFinite(providedCount) && providedCount > 0 ? providedCount : reviewScores.length;
+  const rawBreakdown = ratingData?.distribution || ratingData?.breakdown;
+  const ratingBreakdown = Array.from({ length: 5 }, (_, index) => 5 - index).map((stars) => {
+    const value = Number(Array.isArray(rawBreakdown) ? rawBreakdown.find((entry) => Number(entry?.stars ?? entry?.rating) === stars)?.count : rawBreakdown?.[stars] ?? rawBreakdown?.[`${stars}`]);
+    const fromReviews = reviewScores.filter((score) => Math.round(score) === stars).length;
+    return { stars, count: Number.isFinite(value) && value >= 0 ? value : fromReviews };
+  });
+  const hasProvidedBreakdown = Array.isArray(rawBreakdown)
+    ? rawBreakdown.some((entry) => Number.isFinite(Number(entry?.count)) && Number(entry.count) >= 0)
+    : rawBreakdown && Object.keys(rawBreakdown).some((key) => ['1', '2', '3', '4', '5'].includes(key) && Number.isFinite(Number(rawBreakdown[key])) && Number(rawBreakdown[key]) >= 0);
+  const hasRatingBreakdown = ratingBreakdown.some((entry) => entry.count > 0) && (hasProvidedBreakdown || reviewScores.length === ratingCount);
+  const hasRatingData = Number.isFinite(ratingAverage) && ratingAverage >= 0 && ratingAverage <= 5 && ratingCount > 0;
+  const ratingStars = (rating) => Array.from({ length: 5 }, (_, index) => `<span class="${rating >= index + .5 ? 'is-filled' : ''}" aria-hidden="true">&#9733;</span>`).join('');
+  const ratingMarkup = hasRatingData
+    ? `<div class="pd-rating-card"><div class="pd-rating-overview"><div class="pd-rating-score"><strong>${ratingAverage.toFixed(1)}</strong><span class="pd-rating-score-stars" role="img" aria-label="${ratingAverage.toFixed(1)} out of 5 stars">${ratingStars(ratingAverage)}</span><span class="pd-rating-count">${ratingCount.toLocaleString()} customer ${ratingCount === 1 ? 'review' : 'reviews'}</span></div>${hasRatingBreakdown ? `<div class="pd-rating-breakdown" aria-label="Rating distribution">${ratingBreakdown.map(({ stars, count }) => `<div class="pd-rating-row"><span>${stars} <i aria-hidden="true">&#9733;</i></span><div class="pd-rating-track" role="img" aria-label="${stars} stars: ${count} reviews"><span style="width:${Math.min(100, ratingCount ? count / ratingCount * 100 : 0)}%"></span></div><small>${count}</small></div>`).join('')}</div>` : '<p class="pd-rating-distribution-empty">Star-by-star counts are not available.</p>'}</div><div class="pd-rating-footnote">Ratings from product feedback on file</div></div>`
+    : '<div class="pd-rating-card pd-rating-card-empty"><span class="pd-rating-empty-mark" aria-hidden="true">&#9733;</span><div><strong>Ratings are on the way</strong><p>No verified reviews are available for this product yet.</p></div><span class="pd-rating-empty-tag">Awaiting reviews</span></div>';
+  const productBenefitMarkup = (category.benefits || []).map((benefit) => `<li>${esc(benefit)}</li>`).join('');
   const faqItems = [
     [`What options are available for ${name.toLowerCase()}?`, `Options depend on the intended use, quantity and artwork. We can discuss available sizes, materials, print coverage and finishing before preparing a quote.`],
     ['Can you help prepare artwork for print?', 'Yes. Share your file or early concept and our team can advise on artwork setup and the next steps for print approval.'],
@@ -50,25 +84,44 @@
 
   root.innerHTML = `${header}<main class="pd-main"><nav class="pd-breadcrumb" aria-label="Breadcrumb"><a href="${rootPath}index.html">Home</a><span>/</span><a href="${rootPath}products/${categoryKey}/index.html">${esc(category.label)}</a><span>/</span><span>${esc(name)}</span></nav><section class="pd-hero"><div class="pd-hero-copy"><p class="pd-eyebrow">${esc(category.short)} <i aria-hidden="true">*</i> MADE IN DUBAI</p><h1>${esc(name)}<br><em>made personal.</em></h1><p>${esc(summary)} ${esc(category.intro)}</p><ul><li><b>01</b> Made around your brief</li><li><b>02</b> Carefully finished</li><li><b>03</b> Delivered across the UAE</li></ul><a class="pd-primary-link" href="${rootPath}contact.html">GET A QUOTE <span>-&gt;</span></a></div><div class="pd-hero-visual"><img src="${rootPath}img/${productImage.local}" data-fallback="${productImage.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(name)} print example"><div class="pd-visual-glass"><span>MADE FOR YOUR BRAND</span><b>${esc(name)}</b><small>FORMAT / PAPER / FINISH</small></div><div class="pd-visual-index">P&amp;P / ${esc(category.short)}</div></div></section>${relatedMarkup ? `<section class="pd-related"><div class="pd-section-heading"><p class="pd-eyebrow">EXPLORE MORE</p><h2>More from <em>${esc(category.label)}.</em></h2></div><div class="pd-related-grid">${relatedMarkup}</div></section>` : ''}<section class="pd-final-cta"><p class="pd-eyebrow">READY WHEN YOU ARE</p><h2>Let us make your<br><em>${esc(name.toLowerCase())} work.</em></h2><p>Share your idea and we will come back with useful questions, options and a quote for your brief.</p><a class="pd-primary-link" href="${rootPath}contact.html">START A CONVERSATION <span>-&gt;</span></a></section></main><footer class="footer"><div class="footer-main"><div><h4>PRODUCTS</h4>${categoryGroups.map(([key, group]) => `<a href="${rootPath}products/${key}/index.html">${esc(group.label)}</a>`).join('')}</div><div><h4>QUICK LINKS</h4><a href="${rootPath}index.html#home-about">About the studio</a><a href="${rootPath}work.html">Our work</a><a href="${rootPath}process.html">Order process</a><a href="${rootPath}faqs.html">Frequently asked questions</a></div><div><h4>INFORMATION</h4><a href="${rootPath}about.html">Our story</a><a href="${rootPath}catalogues.html">Our catalogues</a><a href="${rootPath}categories.html">Browse all products</a><a href="${rootPath}index.html#home-our-work">Selected projects</a><a href="${rootPath}index.html#order-process">How to order</a></div><div><h4>HELP &amp; SUPPORT</h4><a href="${rootPath}contact.html">Get a quote</a><a href="${rootPath}contact.html">Artwork assistance</a><a href="${rootPath}contact.html">Delivery enquiries</a><a href="mailto:hello@paperandpress.ae">Email our team</a></div><div><h4>CONTACT</h4><a href="tel:+971568258470">+971 56 825 8470</a><a href="mailto:hello@paperandpress.ae">hello@paperandpress.ae</a><p>Office 46, Al Bahar Building,<br>Salah Al Din Street, Dubai, UAE</p></div></div><div class="footer-contact-panel"><div class="footer-panel-brand"><a class="brand brand-footer" href="${rootPath}index.html" aria-label="EDENDAY BRANDING &amp; ADVERTISING home"><img class="brand-logo" src="${rootPath}img/Logo.png" alt="EDENDAY BRANDING &amp; ADVERTISING"></a><p>Good ideas deserve<br>good things to hold.</p><div class="socials"><a href="${rootPath}contact.html" aria-label="Instagram">ig</a><a href="${rootPath}contact.html" aria-label="LinkedIn">in</a><a href="${rootPath}work.html" aria-label="Our work">-&gt;</a></div></div><div class="footer-panel-note"><span>MADE WITH CARE IN DUBAI</span><p>Trusted by brands across the UAE to make thoughtful print, packaging and paper goods.</p></div><div class="newsletter"><label for="newsletter-email">NOTES FROM THE STUDIO</label><p>Occasional ideas, new work and print inspiration.</p><form><input id="newsletter-email" type="email" placeholder="Your email address" required><button aria-label="Subscribe">-&gt;</button></form><small class="form-message" aria-live="polite"></small></div></div><div class="footer-bottom"><span>© 2026 EDENDAY BRANDING &amp; ADVERTISING. All Rights Reserved. <span class="footer-credit">Design &amp; Development by <u>twopdle media</u>.</span></span><div><a href="${rootPath}contact.html" data-no-contact-modal>Contact</a><a href="${rootPath}faqs.html">FAQs</a><a href="${rootPath}terms-and-conditions.html">Terms &amp; Conditions</a><a href="${rootPath}privacy-policy.html">Privacy Policy</a><a href="${rootPath}index.html">Back to top ↑</a></div><span>GOOD PAPER. GOOD PEOPLE.</span></div></footer>`;
 
-  const gallery = `<section class="pd-product-showcase" aria-label="${esc(name)} product details"><div class="pd-gallery"><div class="pd-gallery-frame"><img class="pd-gallery-main" src="${rootPath}img/${productImage.local}" data-fallback="${productImage.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(name)} product photo"><button class="pd-gallery-favorite" type="button" aria-label="Save ${esc(name)}" aria-pressed="false">&#9829;</button><button class="pd-gallery-zoom" type="button" aria-label="Enlarge product image">+</button></div>${galleryImages.length > 1 ? `<div class="pd-gallery-thumbs" role="group" aria-label="Other ${esc(name)} product images">${thumbMarkup}</div>` : ''}</div><div class="pd-product-copy"><p class="pd-eyebrow">${esc(category.label)} / MADE IN DUBAI</p><h1>${esc(name)}</h1><p class="pd-product-description">${esc(summary)} ${esc(category.intro)}</p><p class="pd-product-detail">From artwork and material choices to finishing and delivery, we will help you shape the right version for your brand and project.</p><div class="pd-product-tags"><span>Made to order</span><span>Custom options</span><span>UAE delivery</span></div><div class="pd-product-actions"><a class="pd-action-quote" href="${rootPath}contact.html">Get a quote</a><a class="pd-action-chat" href="https://wa.me/971568258470?text=${encodeURIComponent(`Hello EDENDAY BRANDING &amp; ADVERTISING, I would like a quote for ${name}.`)}" target="_blank" rel="noopener">Chat on WhatsApp</a></div><p class="pd-response-note">Share your quantity and timeline and our team will help with the next step.</p></div></section>`;
+  const gallery = `<section class="pd-product-showcase" aria-label="${esc(name)} product details">
+    <div class="pd-gallery">
+      <div class="pd-gallery-frame">
+        <img class="pd-gallery-main" src="${rootPath}img/${productImage.local}" data-fallback="${productImage.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(name)} product photo">
+        <div class="pd-gallery-tools">
+          <button class="pd-gallery-favorite" type="button" aria-label="Save ${esc(name)}" aria-pressed="false" title="Add to wishlist"><img class="pd-wishlist-icon-outline" src="${rootPath}img/wishlist-icon.png" alt="" aria-hidden="true"><span class="pd-wishlist-icon-active" aria-hidden="true">&#9829;</span></button>
+          <button class="pd-gallery-share" type="button" aria-label="Share ${esc(name)}" title="Share product" aria-expanded="false" aria-controls="pd-share-menu"><img src="${rootPath}img/share-icon.png" alt="" aria-hidden="true"></button>
+          <div class="pd-share-menu" id="pd-share-menu" role="group" aria-label="Share this product" hidden>
+            <a data-share="whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a data-share="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a data-share="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <button class="pd-share-copy" type="button">Copy product link</button>
+          </div>
+        </div>
+        <span class="pd-gallery-feedback" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      ${galleryImages.length > 1 ? `<div class="pd-gallery-thumbs" role="group" aria-label="Other ${esc(name)} product images">${thumbMarkup}</div>` : ''}
+    </div>
+    <div class="pd-product-copy">
+      <div class="pd-promo-rotator" aria-label="EDENDAY product services">${promoMarkup}</div>
+      <section class="pd-product-highlights" aria-label="Product highlights">
+        <h2>Product information</h2>
+        <dl><div><dt>Product</dt><dd>${esc(category.label)}</dd></div><div><dt>Production</dt><dd>Made to order</dd></div><div><dt>Proofing</dt><dd>Artwork approval</dd></div><div><dt>Delivery</dt><dd>Across the UAE</dd></div></dl>
+        ${productBenefitMarkup ? `<ul>${productBenefitMarkup}</ul>` : ''}
+      </section>
+      <p class="pd-eyebrow">${esc(category.label)} / MADE IN DUBAI</p>
+      <h1>${esc(name)}</h1>
+      <section class="pd-rating" aria-label="Ratings and reviews"><h2>Ratings and reviews</h2>${ratingMarkup}</section>
+      <p class="pd-product-description">${esc(summary)} ${esc(category.intro)}</p>
+      <p class="pd-product-detail">From artwork and material choices to finishing and delivery, we will help you shape the right version for your brand and project.</p>
+      <div class="pd-product-tags"><span>Made to order</span><span>Custom options</span><span>UAE delivery</span></div>
+      <div class="pd-product-actions"><a class="pd-action-quote" href="${rootPath}contact.html">Get a quote</a><a class="pd-action-chat" href="https://wa.me/971568258470?text=${encodeURIComponent(`Hello EDENDAY BRANDING &amp; ADVERTISING, I would like a quote for ${name}.`)}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <p class="pd-response-note">Share your quantity and timeline and our team will help with the next step.</p>
+    </div>
+  </section>`;
   root.querySelector('.pd-breadcrumb')?.insertAdjacentHTML('afterend', gallery);
   root.querySelector('.pd-hero')?.remove();
   const mainImage = root.querySelector('.pd-gallery-main');
-  const galleryFrame = root.querySelector('.pd-gallery-frame');
-  let zoomPinned = false;
-  galleryFrame?.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-    const bounds = galleryFrame.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-    mainImage.style.transformOrigin = `${x}% ${y}%`;
-    galleryFrame.classList.add('is-zoomed');
-  });
-  galleryFrame?.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'touch' || zoomPinned) return;
-    galleryFrame.classList.remove('is-zoomed');
-    mainImage.style.transformOrigin = '50% 50%';
-  });
   root.querySelectorAll('.pd-gallery-thumb').forEach((thumb) => thumb.addEventListener('click', () => {
     root.querySelector('.pd-gallery-thumb.is-active')?.classList.remove('is-active');
     thumb.classList.add('is-active');
@@ -77,15 +130,138 @@
     mainImage.style.filter = 'none';
     mainImage.alt = `${thumb.dataset.label} product image ${Number(thumb.dataset.view) + 1}`;
   }));
-  root.querySelector('.pd-gallery-favorite')?.addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    const saved = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(saved));
-    button.setAttribute('aria-label', saved ? `Remove ${name} from saved products` : `Save ${name}`);
+  const feedback = root.querySelector('.pd-gallery-feedback');
+  let feedbackTimer;
+  const announce = (message) => {
+    if (!feedback) return;
+    feedback.textContent = message;
+    window.clearTimeout(feedbackTimer);
+    feedbackTimer = window.setTimeout(() => { feedback.textContent = ''; }, 2200);
+  };
+  const productId = String(root.dataset.productId || `${categoryKey}/${slug}`).trim();
+  const productWishlistKey = `edenday:wishlist:${encodeURIComponent(productId)}`;
+  let isWishlisted = false;
+  try {
+    const storedState = window.localStorage.getItem(productWishlistKey);
+    if (storedState === null) {
+      // Migrate this product's legacy array entry only; other product IDs never affect this heart.
+      const legacyState = JSON.parse(window.localStorage.getItem('edenday:wishlist') || '[]');
+      isWishlisted = Array.isArray(legacyState) && legacyState.includes(productId);
+      if (isWishlisted) window.localStorage.setItem(productWishlistKey, 'true');
+    } else {
+      isWishlisted = storedState === 'true';
+    }
+  } catch (_) { /* Keep the control usable for this page if storage is blocked. */ }
+  const favoriteButton = root.querySelector('.pd-gallery-favorite');
+  const syncFavorite = (saved) => {
+    favoriteButton?.setAttribute('aria-pressed', String(saved));
+    favoriteButton?.setAttribute('aria-label', saved ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`);
+    favoriteButton?.setAttribute('title', saved ? 'Remove from wishlist' : 'Add to wishlist');
+  };
+  syncFavorite(isWishlisted);
+  window.addEventListener('storage', (event) => {
+    if (event.key !== productWishlistKey) return;
+    isWishlisted = event.newValue === 'true';
+    syncFavorite(isWishlisted);
   });
-  root.querySelector('.pd-gallery-zoom')?.addEventListener('click', () => {
-    zoomPinned = !zoomPinned;
-    galleryFrame?.classList.toggle('is-zoomed', zoomPinned);
-    if (!zoomPinned) mainImage.style.transformOrigin = '50% 50%';
+  window.addEventListener('edenday:wishlist-change', (event) => {
+    if (event.detail?.id !== productId) return;
+    isWishlisted = Boolean(event.detail.saved);
+    syncFavorite(isWishlisted);
   });
+  favoriteButton?.addEventListener('click', () => {
+    isWishlisted = !isWishlisted;
+    try { window.localStorage.setItem(productWishlistKey, String(isWishlisted)); } catch (_) { /* Visual toggle still works. */ }
+    syncFavorite(isWishlisted);
+    window.dispatchEvent(new CustomEvent('edenday:wishlist-change', { detail: { id: productId, saved: isWishlisted } }));
+    announce(isWishlisted ? 'Added to your wishlist' : 'Removed from your wishlist');
+  });
+  const shareButton = root.querySelector('.pd-gallery-share');
+  const shareMenu = root.querySelector('.pd-share-menu');
+  const productUrl = window.location.href;
+  const shareText = `${name} from EDENDAY`;
+  const shareTargets = {
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${productUrl}`)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(productUrl)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(productUrl)}`
+  };
+  shareMenu?.querySelectorAll('[data-share]').forEach((link) => {
+    link.href = shareTargets[link.dataset.share] || '#';
+  });
+  const closeShareMenu = () => {
+    if (!shareMenu) return;
+    shareMenu.hidden = true;
+    shareButton?.setAttribute('aria-expanded', 'false');
+  };
+  const copyProductUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(productUrl);
+      announce('Product link copied');
+    } catch (_) {
+      const input = document.createElement('textarea');
+      input.value = productUrl;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      announce(copied ? 'Product link copied' : 'Copy this product link from your browser address bar');
+    }
+  };
+  shareButton?.addEventListener('click', async () => {
+    const shareData = { title: name, text: shareText, url: productUrl };
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(shareData);
+        announce('Product shared');
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    if (shareMenu) {
+      shareMenu.hidden = false;
+      shareButton.setAttribute('aria-expanded', 'true');
+      shareMenu.querySelector('a')?.focus();
+    }
+  });
+  shareMenu?.querySelector('.pd-share-copy')?.addEventListener('click', () => {
+    void copyProductUrl();
+    closeShareMenu();
+  });
+  document.addEventListener('click', (event) => {
+    if (shareMenu && !shareMenu.hidden && !shareMenu.contains(event.target) && !shareButton?.contains(event.target)) closeShareMenu();
+  });
+  shareMenu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeShareMenu();
+      shareButton?.focus();
+    }
+  });
+  const promoCards = [...root.querySelectorAll('.pd-promo-card')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  promoCards.forEach((card, index) => {
+    const inactive = index !== 0;
+    card.setAttribute('aria-hidden', String(inactive));
+    card.tabIndex = inactive ? -1 : 0;
+  });
+  if (promoCards.length > 1 && !reducedMotion.matches) {
+    let promoIndex = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      const outgoing = promoCards[promoIndex];
+      outgoing.classList.remove('is-active');
+      outgoing.classList.add('is-leaving');
+      promoIndex = (promoIndex + 1) % promoCards.length;
+      promoCards[promoIndex].classList.add('is-active');
+      promoCards.forEach((card, index) => {
+        const inactive = index !== promoIndex;
+        card.setAttribute('aria-hidden', String(inactive));
+        card.tabIndex = inactive ? -1 : 0;
+      });
+      window.setTimeout(() => outgoing.classList.remove('is-leaving'), 520);
+    }, 3700);
+  }
 })();

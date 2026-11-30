@@ -60,6 +60,26 @@ if (testimonialTrack && !window.matchMedia('(prefers-reduced-motion: reduce)').m
   }
 }
 const productNav = document.querySelector('.product-nav');
+const siteHeader = document.querySelector('.site-header');
+const siteHomeHref = siteHeader?.querySelector('.brand')?.getAttribute('href') || 'index.html';
+const siteRootUrl = new URL('.', new URL(siteHomeHref, document.baseURI));
+const wishlistPageHref = new URL('wishlist.html', siteRootUrl).href;
+const createWishlistLink = (className, mobile = false) => {
+  const link = document.createElement('a');
+  link.className = className;
+  link.href = wishlistPageHref;
+  link.setAttribute('aria-label', mobile ? 'Wishlist' : 'Open your wishlist');
+  link.title = 'Wishlist';
+  link.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg>${mobile ? '<span>Wishlist</span>' : ''}`;
+  return link;
+};
+if (siteHeader && !siteHeader.querySelector('.site-wishlist-link')) {
+  const desktopWishlistLink = createWishlistLink('site-wishlist-link');
+  const locale = siteHeader.querySelector('.locale-indicator');
+  const quote = siteHeader.querySelector('.header-cta');
+  if (locale) locale.after(desktopWishlistLink);
+  else if (quote) quote.before(desktopWishlistLink);
+}
 if (navigation && productNav && !navigation.querySelector('.mobile-product-menu')) {
   const mobileMenu = document.createElement('section');
   mobileMenu.className = 'mobile-product-menu';
@@ -103,6 +123,13 @@ if (navigation && productNav && !navigation.querySelector('.mobile-product-menu'
   });
   mobileMenu.querySelector('.mobile-product-count').textContent = `(${productCount})`;
   navigation.append(mobileMenu);
+}
+if (navigation && !navigation.querySelector('.mobile-wishlist-link')) {
+  const mobileWishlistLink = createWishlistLink('mobile-wishlist-link', true);
+  const mobileProductMenu = navigation.querySelector('.mobile-product-menu');
+  const categoriesHeading = mobileProductMenu?.querySelector('.mobile-product-title');
+  if (mobileProductMenu && categoriesHeading) mobileProductMenu.insertBefore(mobileWishlistLink, categoriesHeading);
+  else navigation.prepend(mobileWishlistLink);
 }
 navigation?.querySelectorAll('a[href]').forEach((link) => {
   if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');

@@ -71,6 +71,7 @@
 .catalog-product-visual{position:relative}
 .catalog-favorite{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font:700 21px/1 Arial,sans-serif;text-shadow:0 1px 5px #15202655;cursor:pointer}
 .catalog-favorite.is-saved{color:#e97800;text-shadow:0 1px 5px #fff8}
+.catalog-favorite.is-saved{color:#e5233e;text-shadow:0 1px 5px #fff8}
 @media(max-width:650px){
   .catalog-breadcrumb{gap:8px;padding:12px 4%}
   .catalog-mobile-filter{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-height:30px;padding:0 12px;border:0;border-radius:18px;background:#172326;color:#fff;font:700 9px var(--sans);cursor:pointer}
