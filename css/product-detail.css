@@ -12,3 +12,11 @@
 .pd-gallery-frame{cursor:zoom-in;touch-action:pan-y}.pd-gallery-frame.is-zoomed{cursor:zoom-out}.pd-gallery-main{transition:transform .2s ease,filter .3s}.pd-gallery-frame.is-zoomed .pd-gallery-main{transform:scale(1.65)}
 .pd-related{padding-top:76px;padding-bottom:82px;background:linear-gradient(145deg,#f3f6f5 0%,#fff 62%,#edf4f2 100%)}.pd-related .pd-section-heading{max-width:1180px;margin:0 auto;text-align:center}.pd-related .pd-section-heading .pd-eyebrow{margin-bottom:12px}.pd-related .pd-section-heading h2{margin-bottom:0}.pd-related-grid{max-width:1180px;margin:34px auto 0;gap:14px}.pd-related-card{position:relative;min-height:152px;padding:20px 21px;border:1px solid #dce6e3;border-radius:8px;background:linear-gradient(145deg,#fff,#f6f8f7);box-shadow:0 8px 24px #14232908;transition:transform .25s,border-color .25s,box-shadow .25s}.pd-related-card:nth-child(2n){background:linear-gradient(145deg,#f5f8f7,#e8f1ef)}.pd-related-card:hover{transform:translateY(-4px);border-color:#8fc8cf;box-shadow:0 16px 32px #14232912}.pd-related-card span{color:#168bab;letter-spacing:.15em}.pd-related-card strong{font-size:clamp(19px,2vw,23px)}.pd-related-card i{display:grid;place-items:center;width:30px;height:30px;border:1px solid #acd4d8;border-radius:50%;font-size:14px}
 @media(max-width:800px){.pd-related{padding-top:58px;padding-bottom:62px}.pd-related .pd-section-heading{text-align:left}.pd-related-grid{margin-top:25px}}
+
+/* Keep the gallery row minimal: square image cards with no blue backplates. */
+.pd-main .pd-gallery-zoom{border-radius:0;background:#fff;color:#168bab;box-shadow:none}
+.pd-main .pd-gallery-thumbs{background:transparent;box-shadow:none}
+.pd-main .pd-gallery-thumbs .pd-gallery-thumb{aspect-ratio:1;padding:0;border:1px solid #d7d9da;border-radius:0!important;background:transparent!important;box-shadow:none;transition:border-color .2s,transform .2s}
+.pd-main .pd-gallery-thumbs .pd-gallery-thumb:hover{border-color:#9da2a5;box-shadow:none}
+.pd-main .pd-gallery-thumbs .pd-gallery-thumb.is-active{border-color:#25282a}
+.pd-main .pd-gallery-thumbs .pd-gallery-thumb img{border-radius:0!important;background:transparent;object-fit:contain}

@@ -58,6 +58,29 @@
 .home-landing-page .home-about-copy .home-intro-label { color: #55c9e8; }
 .home-landing-page .home-about-points span { border-color: #ffffff24; }
 .home-landing-page .home-about-stats { border-color: #ffffff2b; }
+.home-landing-page .home-about-image { position: relative; z-index: 1; transform: translateY(-8px); border: 1px solid transparent; background: linear-gradient(#1e2429, #1e2429) padding-box, linear-gradient(135deg, #132b3d, #83919f 30%, #233a4c 65%, #10263a) border-box; box-shadow: 0 0 0 4px rgba(30, 190, 215, .10), 0 12px 28px rgba(11, 144, 173, .22), inset 0 0 0 1px rgba(13, 28, 42, .78); }
+.home-landing-page .home-about-image::before { position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: linear-gradient(135deg, #102638 0 11px, #8b9aa6 11px 19px, #263e52 19px 29px, transparent 29px) top left / 74px 74px no-repeat, linear-gradient(315deg, #102638 0 11px, #8b9aa6 11px 19px, #263e52 19px 29px, transparent 29px) bottom right / 74px 74px no-repeat; content: ""; pointer-events: none; }
+.home-landing-page .home-about-image::after { background: none; }
+.home-landing-page .home-about-image img,
+.home-landing-page .home-about-image:hover img { filter: none; }
+.home-landing-page .home-about-slideshow { position: absolute; inset: 0; overflow: hidden; }
+.home-landing-page .home-about-slideshow img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; animation: home-about-crossfade 16s ease-in-out infinite; will-change: opacity; }
+.home-landing-page .home-about-slideshow img:nth-child(1) { animation-delay: -.8s; }
+.home-landing-page .home-about-slideshow img:nth-child(2) { animation-delay: -12.8s; }
+.home-landing-page .home-about-slideshow img:nth-child(3) { animation-delay: -8.8s; }
+.home-landing-page .home-about-slideshow img:nth-child(4) { animation-delay: -4.8s; }
+@keyframes home-about-crossfade {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  27.5% { opacity: 1; }
+  32.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-landing-page .home-about-slideshow img { animation: none; opacity: 0; }
+  .home-landing-page .home-about-slideshow img:first-child { opacity: 1; }
+}
+@media (max-width: 600px) { .home-landing-page .home-about-image { transform: translateY(-4px); } }
 
 .home-landing-page .home-event-coordination {
   background-color: #071017;

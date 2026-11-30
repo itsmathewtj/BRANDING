@@ -25,6 +25,11 @@
   <link rel="stylesheet" href="css/custom-overrides.css">
   <link rel="stylesheet" href="css/home-landing-hero.css">
   <link rel="stylesheet" href="css/home-section-backgrounds.css">
+  <link rel="stylesheet" href="css/home-service-interactions.css">
+  <link rel="preload" as="image" href="img/about1.jpg">
+  <link rel="preload" as="image" href="img/about2.jpg">
+  <link rel="preload" as="image" href="img/about3.jpg">
+  <link rel="preload" as="image" href="img/about4.jpg">
   <link rel="icon" type="image/png" href="img/Favicon.png">
   <link rel="stylesheet" href="css/floating-contact.css" data-floating-contact-styles>
 </head>
@@ -265,9 +270,15 @@
           <div><b>4.9/5</b><span>CLIENT RATING</span></div>
         </div><a class="home-intro-link" href="about.html">MORE ABOUT OUR STUDIO <span>↗</span></a>
       </div>
-      <div class="home-about-image"><img src="img/4.png"
-          alt="Modern printing press producing colorful printed sheets"><span>IDEAS INTO OBJECTS<br>MADE WITH CARE IN
-          Ajman</span></div>
+      <div class="home-about-image">
+        <div class="home-about-slideshow" aria-hidden="true">
+          <img src="img/about1.jpg" alt="">
+          <img src="img/about2.jpg" alt="">
+          <img src="img/about3.jpg" alt="">
+          <img src="img/about4.jpg" alt="">
+        </div>
+        <span>IDEAS INTO OBJECTS<br>MADE WITH CARE IN Ajman</span>
+      </div>
     </section>
     <section class="home-category-intro home-services" id="categories" aria-labelledby="home-category-title">
       <div class="home-category-heading">
@@ -694,6 +705,7 @@
     </div>
   </footer>
   <script src="js/print-studio.js"></script>
+  <script src="js/home-services-cards.js"></script>
 </body>
 
 </html>
