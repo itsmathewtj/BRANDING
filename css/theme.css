@@ -443,3 +443,4 @@ button,a{-webkit-tap-highlight-color:transparent}
  .site-header>.mobile-header-quote:hover{background:rgba(5,201,237,.08)!important}
  .site-header>.mobile-header-quote:focus-visible{outline:2px solid #0788b5!important;outline-offset:3px!important}
 }
+@media(min-width:1101px) and (max-width:1180px){.site-header{height:64px}.site-header .main-nav>a,.site-header .nav-dropdown,.site-header .nav-dropdown>a,.site-header .all-categories-dropdown{height:64px}}

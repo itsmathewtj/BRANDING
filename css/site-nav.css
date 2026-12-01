@@ -1,14 +1,14 @@
 .announcement{display:none!important}
-.site-header{height:74px;padding:0 max(6%,calc((100vw - 1580px)/2));background:#fff!important;border-bottom:1px solid #edf0f2;box-shadow:0 3px 16px #14263808;position:sticky;top:0;z-index:100;gap:25px}
+.site-header{height:64px;padding:0 max(6%,calc((100vw - 1580px)/2));background:#fff!important;border-bottom:1px solid #edf0f2;box-shadow:0 3px 16px #14263808;position:sticky;top:0;z-index:100;gap:25px}
 .site-header .brand{flex:none;color:#202326;font-size:23px;letter-spacing:-.075em;gap:9px}
 .site-header .brand-mark{width:39px;height:39px;background:#08648a;color:#fff;font:700 23px/1 var(--sans);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .site-header .brand-mark span{font-size:0}
 .site-header .amp{color:#202326;font-family:var(--sans);font-style:normal}
 .site-header .main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(17px,2vw,35px);margin-left:auto;margin-right:auto;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.035em;color:#34383d}
-.site-header .main-nav>a,.nav-dropdown>a{height:74px;display:flex;align-items:center;position:relative;white-space:nowrap;transition:color .2s}
+.site-header .main-nav>a,.nav-dropdown>a{height:64px;display:flex;align-items:center;position:relative;white-space:nowrap;transition:color .2s}
 .site-header .main-nav>a:hover,.nav-dropdown>a:hover,.site-header .main-nav>a[aria-current=page]{color:#08729a}
-.site-header .main-nav>a[aria-current=page]:after{content:'';position:absolute;bottom:17px;left:0;right:0;height:2px;background:#08729a}
-.nav-dropdown{position:relative;height:74px;display:flex;align-items:center}
+.site-header .main-nav>a[aria-current=page]:after{content:'';position:absolute;bottom:12px;left:0;right:0;height:2px;background:#08729a}
+.nav-dropdown{position:relative;height:64px;display:flex;align-items:center}
 .nav-dropdown>a{gap:6px}.nav-caret{font-size:13px;color:#56616a}
 .nav-submenu{position:absolute;top:calc(100% - 5px);left:-16px;min-width:205px;padding:8px;background:#fff;border:1px solid #edf0f2;border-radius:9px;box-shadow:0 16px 38px #10253820;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
 .nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{opacity:1;visibility:visible;transform:translateY(0)}
@@ -21,7 +21,7 @@
 @keyframes mobileQuoteGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes mobileQuoteGlow{0%,100%{box-shadow:0 4px 12px #087fa738}50%{box-shadow:0 5px 18px #0785ad70}}
 @media(max-width:410px){.site-header{padding:0 3%;gap:10px}.site-header .brand{font-size:17px;gap:7px}.site-header .brand-mark{width:31px;height:31px}.site-header .menu-toggle{width:35px;height:35px}.site-header .header-cta{min-width:88px;padding:0 10px}}
-.site-header .all-categories-dropdown{height:74px;flex:none}
+.site-header .all-categories-dropdown{height:64px;flex:none}
 .site-header .main-nav .all-categories-button{height:40px;gap:9px;padding:0 12px;border:1px solid #e3e6e9;border-radius:7px;background:#f4f5f7;color:#202326;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
 .all-categories-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}.all-categories-caret{width:7px;height:7px;border-right:1.5px solid #69747c;border-bottom:1.5px solid #69747c;transform:rotate(45deg) translateY(-2px);margin-left:3px;transition:transform .2s}.all-categories-dropdown:hover .all-categories-button,.all-categories-dropdown:focus-within .all-categories-button{background:#edf4f6;border-color:#c8d8df;color:#076f94}.all-categories-dropdown:hover .all-categories-caret,.all-categories-dropdown:focus-within .all-categories-caret{transform:rotate(225deg) translate(-2px,-1px)}
 .all-categories-menu{left:auto;right:0;width:340px;grid-template-columns:1fr 1fr;gap:2px;padding:10px}.all-categories-dropdown:hover .all-categories-menu,.all-categories-dropdown:focus-within .all-categories-menu{display:grid}

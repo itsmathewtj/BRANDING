@@ -46,3 +46,17 @@
 @media(max-width:560px){.footer-bottom{justify-items:center;text-align:center}.footer-bottom>span:first-child{width:100%;text-align:center}.footer-bottom>div{justify-content:center;text-align:center}.footer-bottom>span:last-child{justify-self:center;text-align:center;margin-left:0}}
 
 .footer{background-image:linear-gradient(105deg,rgba(5,12,18,.20),rgba(5,12,18,.10)),url("../img/footer.png")!important;background-position:center bottom!important;background-size:cover!important;background-repeat:no-repeat!important}
+
+.footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px}
+.footer-bottom>div:not(.footer-payment-methods){grid-column:1/-1;grid-row:1;justify-content:center}
+.footer-bottom>span:first-child{grid-column:1;grid-row:2;text-align:left}
+.footer-bottom>.footer-payment-methods{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.footer-payment-methods img{display:block;width:auto;height:20px;max-width:40px;object-fit:contain;padding:2px 4px;border-radius:3px;background:#fff}
+@media(max-width:900px){.footer-bottom{grid-template-columns:1fr;justify-items:center;gap:10px}.footer-bottom>div:not(.footer-payment-methods){grid-column:1;grid-row:1}.footer-bottom>span:first-child{grid-column:1;grid-row:2;text-align:center}.footer-bottom>.footer-payment-methods{grid-column:1;grid-row:3;justify-content:center;flex-wrap:wrap}}
+
+/* Keep footer navigation on its own row and copyright directly beneath it. */
+.footer-bottom{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;gap:8px;padding:15px 0 17px;text-align:center}
+.footer-bottom>div{grid-column:1;grid-row:1;justify-content:center;width:100%;gap:8px 16px}
+.footer-bottom>span:first-child{grid-column:1;grid-row:2;width:100%;text-align:center}
+.footer-bottom>span:last-child{display:none}
+@media(max-width:560px){.footer-bottom{gap:10px;padding:15px 0 17px}.footer-bottom>div{grid-column:1;grid-row:1;justify-content:center;gap:8px 13px}.footer-bottom>span:first-child{grid-column:1;grid-row:2;text-align:center}.footer-bottom>span:last-child{display:none}}
