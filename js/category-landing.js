@@ -27,7 +27,7 @@
     packaging: [['Boxes made for your product', ['soft-case-boxes','hard-case-boxes']], ['Carry your brand', ['paper-bags']]],
     gifts: [['Wear and carry', ['lanyards','t-shirts']], ['Desk and everyday', ['pens','mug']], ['Seasonal gifts', ['ramadan-products']]],
     invitations: [['Invitations for every occasion', ['invitations','wedding-invitations','inauguration-invitations']]],
-    signage: [['Large-format displays', ['roll-up-banner','canvas']]]
+    signage: [['Signage & dimensional print', ['3d-signage']], ['Exhibition & event displays', ['exhibition-events']], ['Large-format displays', ['roll-up-banner','canvas']]]
   };
   const productSections = (productSectionsByCategory[categoryKey] || [['Explore products', category.products.map((item) => item[0])]]).map(([heading, slugs]) => {
     const products = slugs.map((slug) => category.products.find((item) => item[0] === slug)).filter(Boolean);

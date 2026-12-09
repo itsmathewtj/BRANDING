@@ -19,7 +19,7 @@
   const galleryItem = galleryRef && window.paperPressProductGalleryData?.[slug]?.[Number(galleryRef[1])]?.items?.[Number(galleryRef[2])];
   const name = galleryItem?.name || (variant ? `${variant.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')} ${itemName}` : itemName);
   const rootPath = root.dataset.rootPath || '../../';
-  const productImage = galleryItem ? { local: galleryItem.local, remote: `https://spog-api.spogprint.com${galleryItem.source}` } : window.paperPressProductVariantImages?.[`${categoryKey}/${slug}/${variant}`] || window.paperPressProductImages?.[`${categoryKey}/${slug}`] || { remote: `${rootPath}img/${encodeURIComponent(category.image)}`, local: category.image };
+  const productImage = galleryItem ? { local: galleryItem.local, primary: galleryItem.image || '', remote: galleryItem.image || (galleryItem.source ? `https://spog-api.spogprint.com${galleryItem.source}` : '') } : window.paperPressProductVariantImages?.[`${categoryKey}/${slug}/${variant}`] || window.paperPressProductImages?.[`${categoryKey}/${slug}`] || { remote: `${rootPath}img/${encodeURIComponent(category.image)}`, local: category.image };
   const sourceGroups = window.paperPressProductGalleryData?.[slug] || [];
   const selectedGroup = galleryRef ? sourceGroups[Number(galleryRef[1])] : null;
   const selectedGroupItems = selectedGroup?.items || [];
@@ -40,7 +40,7 @@
 
   const related = category.products.filter((item) => item[0] !== slug).slice(0, 4);
   const relatedMarkup = related.map((item, index) => `<a class="pd-related-card" href="${productHref(categoryKey, item)}"><span>${String(index + 1).padStart(2, '0')} / ${esc(category.short)}</span><strong>${esc(item[1])}</strong><i aria-hidden="true">-&gt;</i></a>`).join('');
-  const thumbMarkup = galleryImages.map((view, index) => `<button class="pd-gallery-thumb${index === 0 ? ' is-active' : ''}" type="button" data-view="${index}" data-local="${rootPath}img/${view.local}" data-fallback="${view.remote || ''}" data-label="${esc(galleryItem?.name || itemName)}" aria-label="View ${index + 1} of ${galleryImages.length} ${esc(galleryItem?.name || itemName)} images"><img src="${rootPath}img/${view.local}"${view.remote ? ` data-fallback="${view.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback"` : ''} alt=""></button>`).join('');
+  const thumbMarkup = galleryImages.map((view, index) => { const remote = view.image || view.remote || (view.source ? `https://spog-api.spogprint.com${view.source}` : ''); const local = `${rootPath}img/${view.local}`; return `<button class="pd-gallery-thumb${index === 0 ? ' is-active' : ''}" type="button" data-view="${index}" data-local="${remote || local}" data-fallback="${local}" data-label="${esc(view.name || galleryItem?.name || itemName)}" aria-label="View ${index + 1} of ${galleryImages.length} ${esc(view.name || galleryItem?.name || itemName)} images"><img src="${remote || local}"${remote ? ` data-fallback="${local}" onerror="this.onerror=null;this.src=this.dataset.fallback"` : ''} alt=""></button>`; }).join('');
   const promoItems = [
     { title: 'Made to fit your brief', copy: 'Choose the format, materials and finish with our team.' },
     { title: 'Proofed before production', copy: 'Review your artwork and approve the details before print.' },
@@ -87,7 +87,7 @@
   const gallery = `<section class="pd-product-showcase" aria-label="${esc(name)} product details">
     <div class="pd-gallery">
       <div class="pd-gallery-frame">
-        <img class="pd-gallery-main" src="${rootPath}img/${productImage.local}" data-fallback="${productImage.remote}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(name)} product photo">
+        <img class="pd-gallery-main" src="${productImage.primary || `${rootPath}img/${productImage.local}`}" data-fallback="${rootPath}img/${productImage.local}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(name)} product photo">
         <div class="pd-gallery-tools">
           <button class="pd-gallery-favorite" type="button" aria-label="Save ${esc(name)}" aria-pressed="false" title="Add to wishlist"><img class="pd-wishlist-icon-outline" src="${rootPath}img/wishlist-icon.png" alt="" aria-hidden="true"><span class="pd-wishlist-icon-active" aria-hidden="true">&#9829;</span></button>
           <button class="pd-gallery-share" type="button" aria-label="Share ${esc(name)}" title="Share product" aria-expanded="false" aria-controls="pd-share-menu"><img src="${rootPath}img/share-icon.png" alt="" aria-hidden="true"></button>
