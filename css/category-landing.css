@@ -50,3 +50,36 @@
 .cl-gifts-contact>a span{color:#55c8e2;font-size:14px}
 @media(max-width:800px){.cl-gifts-hero{min-height:0;padding:45px 7vw 56px;gap:34px}.cl-gifts-hero-art{min-height:300px}.cl-gifts-products{padding:58px 7vw 62px}}
 @media(max-width:620px){.cl-gifts-hero{grid-template-columns:1fr;padding:36px 6vw 46px;gap:26px}.cl-gifts-hero .cl-hero-copy h1{font-size:clamp(38px,10vw,54px)}.cl-gifts-hero-art{min-height:245px;border-radius:58px 4px 4px 4px}.cl-gifts-index{margin-top:24px}.cl-gifts-products{padding:48px 5vw 54px}.cl-gifts-products .cl-section-head{display:flex;align-items:end}.cl-gifts-grid{grid-template-columns:1fr;gap:10px}.cl-gift-card{min-height:128px;grid-template-columns:.9fr 1fr}.cl-gift-image{min-height:128px}.cl-gift-copy{padding:12px}.cl-gift-copy h3{font-size:18px}.cl-gift-copy p{font-size:10px}.cl-gifts-contact{padding:16px 5vw}.cl-gifts-contact h2{font-size:17px}.cl-gifts-contact>a{padding:12px;font-size:7px}}
+
+/* Larger gift range and animated link to the 2027 catalogue. */
+.cl-gifts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cl-gift-catalogue-wrap{display:flex;justify-content:center;padding:42px 0 6px}
+.cl-gift-catalogue-button{position:relative;isolation:isolate;display:flex;width:166px;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:visible;border:1px solid #78d5e8;border-radius:50%;background:radial-gradient(circle at 32% 24%,#28c4df,#078bb4 67%,#066b91);box-shadow:0 12px 30px #087fa738;color:#fff;text-align:center;text-decoration:none;animation:gift-catalogue-pop .75s cubic-bezier(.2,.9,.25,1.25) both;transition:transform .25s,box-shadow .25s}
+.cl-gift-catalogue-button::before,.cl-gift-catalogue-button::after{position:absolute;z-index:-1;inset:-8px;border:1px solid #1aa7c866;border-radius:50%;content:"";animation:gift-catalogue-pulse 2.8s ease-out 1s infinite}
+.cl-gift-catalogue-button::after{animation-delay:2.3s}
+.cl-gift-catalogue-button:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 17px 38px #087fa74a;color:#fff}
+.cl-gift-catalogue-button>span{font:700 8px/1.2 var(--sans);letter-spacing:.14em}
+.cl-gift-catalogue-button>strong{font:500 21px/1.08 var(--serif)}
+.cl-gift-catalogue-button>i{font:normal 17px/1 var(--sans);color:#c8f7ff}
+@keyframes gift-catalogue-pop{0%{opacity:0;transform:scale(.55) translateY(18px)}72%{opacity:1;transform:scale(1.06) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes gift-catalogue-pulse{0%{opacity:.55;transform:scale(.97)}80%,100%{opacity:0;transform:scale(1.28)}}
+@media(max-width:980px){.cl-gifts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cl-gifts-grid{grid-template-columns:1fr}.cl-gift-catalogue-wrap{padding-top:32px}.cl-gift-catalogue-button{width:148px}}
+@media(prefers-reduced-motion:reduce){.cl-gift-catalogue-button,.cl-gift-catalogue-button::before,.cl-gift-catalogue-button::after{animation:none!important;transition:none!important}}
+
+/* Align the detailed gifts destination with the other six home category pages. */
+.cl-gifts-hero{min-height:0!important;padding:42px max(6%,calc((100vw - 1400px)/2))!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:clamp(36px,6vw,92px)!important}
+.cl-gifts-hero-art{min-height:0!important;height:auto;aspect-ratio:1.75/1;border-radius:150px 12px 12px 12px!important}
+.cl-gifts-hero .cl-hero-copy h1 em{display:block}
+.cl-gifts-products{padding-top:68px!important}
+.cl-gifts-products .cl-section-head{max-width:1360px;margin-left:auto;margin-right:auto}
+.cl-gifts-grid{max-width:1360px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.cl-gift-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:220px;border-radius:10px}
+.cl-gift-image{min-height:220px}
+.cl-gift-copy{padding:25px 24px}
+.cl-gift-copy h3{font-size:22px}
+.cl-gift-copy p{font-size:11px;line-height:1.7}
+@media(max-width:850px){.cl-gifts-hero{grid-template-columns:1fr 1fr!important;min-height:0!important;padding:54px 5%!important;gap:28px!important}.cl-gifts-hero-art{height:auto;min-height:0!important;aspect-ratio:1.25/1}.cl-gift-card{grid-template-columns:1fr;grid-template-rows:180px 1fr;min-height:0}.cl-gift-image{min-height:180px}.cl-gift-copy{padding:18px}}
+@media(max-width:600px){.cl-gifts-hero{grid-template-columns:1fr!important;padding:40px 6% 34px!important;gap:24px!important}.cl-gifts-hero-art{width:calc(100% + 12vw);margin:0 -6vw;border-radius:0 70px 0 0!important;aspect-ratio:1.2/1}.cl-gifts-products{padding:48px 6% 54px!important}.cl-gifts-grid{grid-template-columns:1fr!important;gap:11px!important}.cl-gift-card{grid-template-columns:1fr 1fr;grid-template-rows:minmax(145px,auto);min-height:0;border-radius:8px}.cl-gift-image{min-height:145px}.cl-gift-copy{padding:14px 12px}.cl-gift-copy h3{font-size:18px}.cl-gift-copy p{font-size:9px;line-height:1.55}}
+
+@media(max-width:600px){.cl-gifts-hero-art{display:none!important}.cl-gifts-hero{grid-template-columns:1fr!important;gap:0!important}}
