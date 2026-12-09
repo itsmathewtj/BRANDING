@@ -33,3 +33,16 @@
 @media(max-width:850px){.more-way-hero{grid-template-columns:1fr 1fr;gap:28px;min-height:500px;padding:54px 5%}.more-way-hero h1{font-size:clamp(39px,6vw,58px)}.more-way-intro{font-size:12px}.more-way-index{gap:10px;margin-top:36px}.more-way-product{grid-template-columns:1fr;grid-template-rows:180px 1fr}.more-way-product-image{min-height:180px}.more-way-product-copy{padding:18px}.more-way-product-copy h3{font-size:20px}}
 @media(max-width:600px){.more-way-hero{grid-template-columns:1fr;gap:24px;min-height:0;padding:40px 6% 34px}.more-way-hero:before{display:none}.more-way-hero h1{font-size:44px}.more-way-kicker{margin-bottom:17px;font-size:8px}.more-way-intro{font-size:12px}.more-way-actions{flex-wrap:wrap;gap:15px;margin-top:21px}.more-way-actions .button{min-height:44px;padding:13px 15px;font-size:8px}.more-way-index{justify-content:space-between;gap:7px;margin-top:28px}.more-way-index span{font-size:6px}.more-way-hero-image{width:calc(100% + 12vw);max-width:none;margin:0 -6vw;border-left:0;border-right:0;border-radius:0 70px 0 0;aspect-ratio:1.2/1}.more-way-hero-image figcaption{left:6%;bottom:17px;font-size:7px}.more-way-products{padding:48px 6% 54px}.more-way-products-heading{display:block;margin-bottom:19px}.more-way-section-kicker{margin-bottom:7px}.more-way-products-heading h2{font-size:36px}.more-way-products-heading>p:last-child{margin-top:9px;font-size:11px}.more-way-products-grid{grid-template-columns:1fr;gap:11px}.more-way-product{grid-template-columns:1fr 1fr;grid-template-rows:minmax(145px,auto);min-height:0;border-radius:8px}.more-way-product-image{min-height:145px}.more-way-product-copy{padding:14px 12px}.more-way-product-copy h3{font-size:18px}.more-way-product-copy p{font-size:9px;line-height:1.55}.more-way-end{align-items:flex-start;flex-direction:column;padding:22px 6%}.more-way-end p{font-size:20px}.more-way-end>a{justify-content:space-between;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.more-way-product,.more-way-product-image img,.more-way-hero-image img,.more-way-text-link span,.more-way-end>a{transition:none}}
+
+/* Keep the desktop service hero compact while preserving its two-column layout. */
+@media(min-width:851px){.more-way-hero{min-height:0;padding-top:42px;padding-bottom:42px;gap:clamp(30px,5vw,70px)}.more-way-hero-image{max-width:600px;aspect-ratio:1.45/1}.more-way-index{margin-top:34px}}
+
+
+@media(min-width:851px){.more-way-hero{padding-top:24px;padding-bottom:24px}.more-way-hero-image{aspect-ratio:1.75/1}.more-way-index{margin-top:24px;padding-top:12px}.more-way-kicker{margin-bottom:15px}.more-way-hero h1{margin-bottom:14px}.more-way-actions{margin-top:19px}}
+
+
+@media(min-width:851px){.more-way-hero{min-height:0;height:auto;padding-top:12px;padding-bottom:12px;align-items:center}.more-way-hero-image{height:360px;aspect-ratio:auto}.more-way-hero-copy{max-width:560px}.more-way-index{margin-top:18px;padding-top:10px}.more-way-kicker{margin-bottom:12px}.more-way-hero h1{margin-bottom:10px}.more-way-actions{margin-top:15px}}
+
+
+@media(min-width:851px){.more-way-hero h1{font-size:clamp(40px,4.1vw,58px);line-height:.98}.more-way-hero h1 em{margin-top:4px}}
+

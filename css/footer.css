@@ -54,6 +54,8 @@
 .footer-payment-methods img{display:block;width:auto;height:20px;max-width:40px;object-fit:contain;padding:2px 4px;border-radius:3px;background:#fff}
 @media(max-width:900px){.footer-bottom{grid-template-columns:1fr;justify-items:center;gap:10px}.footer-bottom>div:not(.footer-payment-methods){grid-column:1;grid-row:1}.footer-bottom>span:first-child{grid-column:1;grid-row:2;text-align:center}.footer-bottom>.footer-payment-methods{grid-column:1;grid-row:3;justify-content:center;flex-wrap:wrap}}
 @media(max-width:560px){.footer-bottom>.footer-payment-methods{gap:4px}.footer-payment-methods img{height:15px;max-width:31px;padding:1px 3px;border-radius:2px}}
+.footer-bottom .footer-credit-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.footer-bottom .footer-credit-link:hover,.footer-bottom .footer-credit-link:focus-visible{color:#48c1e5}
 
 /* Keep footer navigation on its own row and copyright directly beneath it. */
 .footer-bottom{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;gap:8px;padding:15px 0 17px;text-align:center}
