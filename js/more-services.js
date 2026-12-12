@@ -235,11 +235,11 @@
       </div>
       <div>
         <h4>HELP & SUPPORT</h4><a href="${root}contact.html">Get a quote</a><a href="${root}contact.html">Artwork assistance</a><a
-          href="${root}contact.html">Delivery enquiries</a><a href="mailto:info@edenday.ae">Email our team</a>
+          href="${root}contact.html">Delivery enquiries</a><a href="mailto:info@edendaybranding.com">Email our team</a>
       </div>
       <div>
         <h4>CONTACT</h4><a href="tel:+971568258470">+971 56 825 8470</a><a
-          href="mailto:info@edenday.ae">info@edenday.ae</a>
+          href="mailto:info@edendaybranding.com">info@edendaybranding.com</a>
         <p>Ajman, United Arab Emirates</p>
       </div>
     </div>

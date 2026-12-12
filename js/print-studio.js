@@ -287,7 +287,7 @@ contactModal.innerHTML = `
     <p id="contact-modal-description" class="contact-modal-intro">Share a few details and our team can help you plan the right next step.</p>
     <div class="contact-modal-direct" aria-label="Direct contact details">
       <a href="tel:+971568258470">+971 56 825 8470</a>
-      <a href="mailto:info@edenday.ae">info@edenday.ae</a>
+      <a href="mailto:info@edendaybranding.com">info@edendaybranding.com</a><a href="mailto:sales@edendaybranding.com">sales@edendaybranding.com</a><a href="mailto:admin@edendaybranding.com">admin@edendaybranding.com</a>
       <span>Ajman, United Arab Emirates</span>
     </div>
     <form class="contact-modal-form" method="dialog">
