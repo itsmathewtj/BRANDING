@@ -56,7 +56,7 @@ function Get-PageName([string]$relativePath) {
 }
 
 function Get-Description([string]$relativePath, [string]$name) {
-  if ($relativePath -eq 'index.html') { return 'Discover EDENDAY for branding, printing, custom packaging and corporate gifts in the UAE. Based in Ajman, our team helps businesses plan thoughtful print and brand projects.' }
+  if ($relativePath -eq 'index.html') { return 'Edenday Branding is a creative branding and advertising agency offering professional brand identity design, graphic design, digital marketing, and creative advertising solutions to help businesses build a strong and memorable brand presence.' }
   switch ($relativePath) {
     'about.html' { return 'Meet EDENDAY, an Ajman-based print and branding partner helping businesses across the UAE with considered production, packaging and promotional materials.' }
     'contact.html' { return 'Contact EDENDAY in Ajman to discuss business printing, packaging, branding or corporate gifts. Call, email or send a project enquiry for a quotation.' }
@@ -105,7 +105,7 @@ foreach ($file in $pages) {
   if ($moreServiceSeo.ContainsKey($relative)) { $description = $moreServiceSeo[$relative].description }
   if ($relative -match '/detail\.html$') { $description = "See custom $($name.ToLower()) specifications, personalization and finishing options from EDENDAY in Ajman, UAE. Ask our team about a suitable print solution and quotation." }
   $detailName = $name -replace '^Custom ', ''
-  $title = if ($relative -eq 'index.html') { 'EDENDAY | Branding, Printing & Corporate Gifts in UAE' } elseif ($relative -match '/detail\.html$') { "$detailName printing in Ajman, UAE | EDENDAY" } elseif ($moreServiceSeo.ContainsKey($relative)) { $moreServiceSeo[$relative].title } else { "$name in UAE | EDENDAY" }
+  $title = if ($relative -eq 'index.html') { 'Edenday Branding | Branding & Advertising Agency' } elseif ($relative -match '/detail\.html$') { "$detailName printing in Ajman, UAE | EDENDAY" } elseif ($moreServiceSeo.ContainsKey($relative)) { $moreServiceSeo[$relative].title } else { "$name in UAE | EDENDAY" }
   $canonicalPath = if ($relative -eq 'index.html') { '/' } else { "/$relative" }
   $canonical = "$SiteUrl$canonicalPath"
   $robots = if ($isPrivate) { 'noindex,follow' } else { 'index,follow,max-image-preview:large' }
@@ -138,6 +138,7 @@ foreach ($file in $pages) {
   if ($seoConfig.analytics.bingSiteVerification) { $verificationMarkup += "`r`n  <meta name=`"msvalidate.01`" content=`"$($seoConfig.analytics.bingSiteVerification)`">" }
   $headTags = @"
   <meta name="description" content="$(Escape-Html $description)">
+  <link rel="icon" type="image/png" sizes="512x512" href="$SiteUrl/img/Favicon.png">
   <meta name="robots" content="$robots">
   <link rel="canonical" href="$canonical">
   <meta property="og:type" content="website">
@@ -157,6 +158,7 @@ foreach ($file in $pages) {
 "@
   $html = Get-Content -LiteralPath $file.FullName -Raw
   $html = [regex]::Replace($html, '<meta\s+name=["'']description["''][^>]*>', '')
+  $html = [regex]::Replace($html, '<link\b(?=[^>]*\brel=["''](?:shortcut\s+)?icon["''])[^>]*>', '')
   $html = [regex]::Replace($html, '<meta\s+name=["'']robots["''][^>]*>', '')
   $html = [regex]::Replace($html, '<link\s+rel=["'']canonical["''][^>]*>', '')
   $html = [regex]::Replace($html, '<meta\s+property=["'']og:[^>]*>', '')

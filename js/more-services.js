@@ -239,7 +239,9 @@
       </div>
       <div>
         <h4>CONTACT</h4><a href="tel:+971568258470">+971 56 825 8470</a><a
-          href="mailto:info@edendaybranding.com">info@edendaybranding.com</a>
+          href="mailto:info@edendaybranding.com">info@edendaybranding.com,</a>
+        <a href="mailto:sales@edendaybranding.com">sales@edendaybranding.com,</a>
+        <a href="mailto:admin@edendaybranding.com">admin@edendaybranding.com</a>
         <p>Ajman, United Arab Emirates</p>
       </div>
     </div>
