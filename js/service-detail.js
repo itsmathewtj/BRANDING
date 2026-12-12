@@ -194,7 +194,7 @@ if (pageRoot) {
       document.body.classList.add('more-way-detail-page');
       pageRoot.innerHTML = renderMoreWayService(service, root, productDetailLinks);
     } else {
-      pageRoot.innerHTML = `<section class="service-detail-hero"><div class="service-detail-copy"><p class="service-detail-eyebrow">${service.eyebrow}</p><h1>${service.title}<br><em>${service.accent}</em></h1><p class="service-detail-lead">${service.intro}</p><div class="service-detail-actions"><a class="button button-cyan" href="${root}${service.productUrl}">VIEW MORE <span aria-hidden="true">&rarr;</span></a><a class="button button-outline" href="${root}contact.html">REQUEST A QUOTE <span aria-hidden="true">&rarr;</span></a></div></div><figure class="service-detail-visual"><img src="${serviceImageUrl(service.image, root)}" alt="${service.imageAlt}"><figcaption>${service.imageCaption}</figcaption></figure></section><section class="service-detail-gallery"><div class="service-detail-gallery-inner"><div class="service-detail-gallery-heading"><h2>Made for your <em>brief.</em></h2><p>Browse related products and formats, then choose the details that fit your project.</p></div><div class="service-detail-gallery-grid">${gallery}</div></div></section><section class="service-detail-bottom-cta"><p>Have a project in mind? Let's shape the right print option.</p><a class="button button-dark" href="${root}${service.productUrl}">VIEW MORE PRODUCTS <span aria-hidden="true">&rarr;</span></a></section>`;
+      pageRoot.innerHTML = `<section class="service-detail-hero"><div class="service-detail-copy"><p class="service-detail-eyebrow">${service.eyebrow}</p><h1>${service.title}<br><em>${service.accent}</em></h1><p class="service-detail-lead">${service.intro}</p><div class="service-detail-actions"><a class="button button-cyan" href="${root}${service.productUrl}">VIEW MORE <span aria-hidden="true">&rarr;</span></a><a class="button button-outline" href="${root}contact.html">REQUEST A QUOTE <span aria-hidden="true">&rarr;</span></a></div></div><figure class="service-detail-visual"><img src="${serviceImageUrl(service.image, root)}" alt="${service.imageAlt}" fetchpriority="high" decoding="async"><figcaption>${service.imageCaption}</figcaption></figure></section><section class="service-detail-gallery"><div class="service-detail-gallery-inner"><div class="service-detail-gallery-heading"><h2>Made for your <em>brief.</em></h2><p>Browse related products and formats, then choose the details that fit your project.</p></div><div class="service-detail-gallery-grid">${gallery}</div></div></section><section class="service-detail-bottom-cta"><p>Have a project in mind? Let's shape the right print option.</p><a class="button button-dark" href="${root}${service.productUrl}">VIEW MORE PRODUCTS <span aria-hidden="true">&rarr;</span></a></section>`;
     }
     document.body.insertAdjacentHTML('beforeend', `<footer class="footer">
       <div class="footer-main">
@@ -213,6 +213,7 @@ if (pageRoot) {
     </footer>`);
   }
 }
+
 
 
 

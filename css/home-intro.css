@@ -311,3 +311,19 @@
 .home-event-steps article>div{grid-column:3;grid-row:1}
 .home-event-steps article>b{grid-column:4;grid-row:1}
 @media(max-width:560px){.home-event-steps article{grid-template-columns:66px 29px minmax(0,1fr) 18px;min-height:88px;padding:9px;gap:8px}.home-event-steps article>img{width:66px;height:68px}.home-event-steps h3{font-size:14px}.home-event-steps p{font-size:9px}}
+
+/* Catalogue transition CTA between the homepage service list and about section. */
+.home-catalogue-cta-wrap{position:relative;isolation:isolate;display:grid;place-items:center;min-height:260px;padding:36px 20px;overflow:hidden;background:linear-gradient(180deg,#f7f9fa 0%,#fff 100%)}
+.home-catalogue-cta{position:relative;z-index:1;display:flex;width:166px;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #78d5e8;border-radius:50%;background-color:#078bb4;background-image:linear-gradient(135deg,#078bb4cc,#066b91aa),url("../img/button%20bg.png");background-position:center;background-size:auto,cover;box-shadow:0 12px 30px #087fa738;color:#fff;text-align:center;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.home-catalogue-cta>span{font:700 8px/1.2 var(--sans);letter-spacing:.14em}
+.home-catalogue-cta>strong{font:500 21px/1.08 var(--serif)}
+.home-catalogue-cta>i{font:normal 17px/1 var(--sans);color:#c8f7ff}
+.home-catalogue-cta-ring{position:absolute;z-index:0;width:198px;aspect-ratio:1;border:1px solid #1aa7c866;border-radius:50%;box-shadow:0 0 22px #20b9d31c,inset 0 0 18px #20b9d311;animation:home-catalogue-ring-rotate 14s linear infinite}
+.home-catalogue-cta-ring:before,.home-catalogue-cta-ring:after{position:absolute;left:50%;width:7px;height:7px;border-radius:50%;background:#22afd0;box-shadow:0 0 12px #31c5e8;content:"";transform:translateX(-50%)}
+.home-catalogue-cta-ring:before{top:-4px}.home-catalogue-cta-ring:after{bottom:-4px}
+.home-catalogue-cta:hover,.home-catalogue-cta:focus-visible{transform:scale(1.035);box-shadow:0 17px 38px #087fa755,0 0 24px #28c3e44a;color:#fff}
+.home-catalogue-cta:focus-visible{outline:2px solid #0785ad;outline-offset:5px}
+@keyframes home-catalogue-ring-rotate{to{transform:rotate(360deg)}}
+@media(max-width:600px){.home-catalogue-cta-wrap{min-height:226px;padding:30px 16px}.home-catalogue-cta{width:148px}.home-catalogue-cta-ring{width:178px}.home-catalogue-cta>strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.home-catalogue-cta-ring{animation:none}.home-catalogue-cta{transition:none}}
+

@@ -1,0 +1,17 @@
+{
+  "siteUrl": "https://edenday.ae",
+  "siteName": "EDENDAY Branding & Advertising",
+  "business": {
+    "telephone": "+971568258470",
+    "email": "info@edenday.ae",
+    "addressLocality": "Ajman",
+    "addressCountry": "AE",
+    "serviceAreas": ["Ajman", "Dubai", "Sharjah", "Abu Dhabi", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"]
+  },
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "googleSiteVerification": "",
+    "bingSiteVerification": ""
+  }
+}
