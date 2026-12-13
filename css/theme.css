@@ -444,3 +444,73 @@ button,a{-webkit-tap-highlight-color:transparent}
  .site-header>.mobile-header-quote:focus-visible{outline:2px solid #0788b5!important;outline-offset:3px!important}
 }
 @media(min-width:1101px) and (max-width:1180px){.site-header{height:64px}.site-header .main-nav>a,.site-header .nav-dropdown,.site-header .nav-dropdown>a,.site-header .all-categories-dropdown{height:64px}}
+
+/* Mobile navigation overlay and dropdown flow fixes. */
+@media(max-width:760px){
+ .site-header .main-nav,.site-header .main-nav.open{position:fixed;top:68px;right:0;bottom:0;left:0;width:auto;height:auto;max-height:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(20px,env(safe-area-inset-bottom));background:#fff;z-index:305}
+ .site-header .main-nav .ms-nav-dropdown{height:auto;min-height:0;display:block;position:static;flex:none}
+ .site-header .main-nav .ms-nav-dropdown>.ms-nav-menu{position:static;display:none;width:100%;height:auto;max-height:45vh;overflow-y:auto;grid-template-columns:1fr;opacity:1;visibility:visible;transform:none}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu,.site-header .main-nav .ms-nav-dropdown:focus-within>.ms-nav-menu{display:grid}
+ .site-header .main-nav .nav-caret{display:inline-block;width:8px;height:8px;flex:none;font-size:0;line-height:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+ .site-header .main-nav .nav-dropdown:focus-within .nav-caret{transform:rotate(225deg) translate(-1px,-1px)}
+}
+@media(max-width:760px){.site-header .main-nav .ms-nav-dropdown>.ms-nav-menu{max-height:none;overflow:visible}}
+/* Ensure the mobile menu stays visible and legible across shared page shells. */
+@media(max-width:760px){
+ .site-header .main-nav{display:none!important}
+ .site-header .main-nav.open{display:flex!important;position:fixed!important;inset:68px 0 0!important;width:auto!important;height:auto!important;max-height:none!important;flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;background:#fff!important;padding:12px 5% max(24px,env(safe-area-inset-bottom))!important;border-bottom:1px solid #e8ecef;box-shadow:0 18px 34px #10182024;z-index:9999!important;visibility:visible!important;opacity:1!important;color:#30363b!important}
+ .site-header .main-nav.open>a,.site-header .main-nav.open>.nav-dropdown>a{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;height:auto!important;padding:10px 0!important;color:#30363b!important;-webkit-text-fill-color:#30363b!important;font-size:14px!important;font-weight:600!important;line-height:1.35!important;letter-spacing:.02em!important;text-transform:uppercase!important;visibility:visible!important;opacity:1!important}
+ .site-header .main-nav.open>.nav-dropdown{display:block!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important}
+ .site-header .main-nav.open .ms-nav-menu a{min-height:42px;display:flex;align-items:center;color:#3d4850;-webkit-text-fill-color:#3d4850;font-size:13px;line-height:1.4;white-space:normal}
+}
+/* Mobile Services accordion: explicit toggle state, touch scrolling and a clear card boundary. */
+@media(max-width:760px){
+ .site-header .main-nav.open{touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b8cbd1 transparent}
+ .site-header .main-nav .ms-nav-dropdown:not(.open)>.ms-nav-menu{display:none!important}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0;width:100%;max-height:none;overflow:visible;margin:3px 0 14px;padding:7px 9px;border:1px solid #dce8ec;border-left:3px solid #0785ad;border-radius:9px;background:#f8fbfc;box-shadow:0 5px 16px rgba(20,55,68,.07);touch-action:pan-y}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu a{min-height:42px;padding:9px 9px;border-bottom:1px solid #e7eef0;border-radius:4px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu a:last-child{border-bottom:0}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu a:focus-visible{outline:2px solid #0785ad;outline-offset:-2px;background:#edf6f8}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu>strong{padding:10px 9px 6px;color:#0785ad;font-size:10px;letter-spacing:.14em}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu .ms-nav-all{margin-top:5px;padding-top:11px;border-top:1px solid #dce8ec;color:#087fa7;font-weight:700}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu .ms-nav-all span{margin-left:5px}
+ .site-header .main-nav .ms-nav-dropdown.open>.nav-dropdown>a .nav-caret,.site-header .main-nav .ms-nav-dropdown.open>.nav-caret{transform:rotate(225deg) translate(-1px,-1px)}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu{scroll-margin-bottom:20px}
+}
+@media(max-width:760px){
+ .site-header .main-nav .ms-nav-dropdown:not(.open):focus-within>a .nav-caret{transform:rotate(45deg) translateY(-2px)}
+ .site-header .main-nav .ms-nav-dropdown.open>a .nav-caret{transform:rotate(225deg) translate(-1px,-1px)}
+}
+/* Match the desktop Services panel while keeping mobile links compact and tappable. */
+@media(max-width:760px){
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:2px;padding:9px;border:1px solid #dce5e9;border-radius:12px;background:#fff;box-shadow:0 10px 26px rgba(16,37,56,.1)}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu>strong,.site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu>.ms-nav-all{grid-column:1/-1}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu a{min-width:0;min-height:46px;padding:9px 7px;overflow-wrap:anywhere}
+}
+@media(max-width:360px){.site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu{grid-template-columns:minmax(0,1fr)}}
+/* Give iOS/Android a definite, independently scrollable mobile menu viewport. */
+@media(max-width:760px){
+ .site-header .main-nav.open{position:fixed!important;top:68px!important;right:0!important;bottom:auto!important;left:0!important;width:100%!important;height:calc(100vh - 68px)!important;height:calc(100dvh - 68px)!important;max-height:none!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:scroll!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
+ .site-header .main-nav.open>.ms-nav-dropdown{flex:none!important;min-height:0!important}
+ .site-header .main-nav.open .ms-nav-dropdown.open>.ms-nav-menu{max-height:none!important;overflow:visible!important;touch-action:pan-y!important}
+}
+/* Shared full Services dropdown for every page header. */
+@media(min-width:1181px){
+ .site-header .main-nav .ms-nav-menu{left:-90px;width:min(470px,calc(100vw - 32px));max-height:min(72vh,620px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;overflow:auto;padding:13px;border:1px solid #edf0f2;border-radius:12px;background:#fff;box-shadow:0 18px 42px rgba(16,37,56,.15)}
+ .site-header .main-nav .ms-nav-menu>strong{grid-column:1/-1;padding:8px 11px;color:#0785ad;font-size:9px;letter-spacing:.15em}
+ .site-header .main-nav .ms-nav-menu>a{padding:10px 11px;border-radius:6px;color:#3c4650;font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;white-space:normal}
+ .site-header .main-nav .ms-nav-menu>a:hover,.site-header .main-nav .ms-nav-menu>a:focus-visible{background:#f1f6f8;color:#08729a}
+ .site-header .main-nav .ms-nav-menu>.ms-nav-all{grid-column:1/-1;margin-top:5px;border-top:1px solid #e8edef;border-radius:0;color:#0785ad}
+}
+/* Tablet hamburger uses the same complete, tappable Services dropdown. */
+@media(min-width:761px) and (max-width:1180px){
+ .site-header .main-nav .ms-nav-dropdown:not(.open)>.ms-nav-menu{display:none!important}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu{position:static;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:100%;max-height:none;overflow:visible;margin:3px 0 14px;padding:10px;border:1px solid #dce5e9;border-radius:12px;background:#fff;box-shadow:0 10px 26px rgba(16,37,56,.1)}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu>strong,.site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu>.ms-nav-all{grid-column:1/-1}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu a{min-width:0;min-height:44px;padding:9px 8px;color:#3c4650;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+ .site-header .main-nav .ms-nav-dropdown.open>.ms-nav-menu .ms-nav-all{border-top:1px solid #dce8ec;color:#087fa7}
+}
+/* Draw the shared Services chevron instead of relying on page-specific text glyphs. */
+.site-header .main-nav .ms-nav-dropdown>a .nav-caret{display:inline-block;width:8px;height:8px;flex:none;margin:0 0 2px 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;font-size:0;line-height:0;transform:rotate(45deg);transition:transform .2s}
+@media(min-width:1181px){.site-header .main-nav .ms-nav-dropdown:hover>a .nav-caret,.site-header .main-nav .ms-nav-dropdown:focus-within>a .nav-caret{transform:rotate(225deg)}}
+@media(max-width:1180px){.site-header .main-nav .ms-nav-dropdown.open>a .nav-caret{transform:rotate(225deg)}.site-header .main-nav .ms-nav-dropdown:not(.open):focus-within>a .nav-caret{transform:rotate(45deg)}}

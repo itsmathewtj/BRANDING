@@ -274,16 +274,33 @@
   const enableMobileServiceDropdown = () => document.querySelectorAll('.ms-nav-dropdown > a').forEach(link => {
     if (link.dataset.mobileDropdownBound) return;
     link.dataset.mobileDropdownBound = 'true';
+    const dropdown = link.closest('.ms-nav-dropdown');
+    const submenu = dropdown?.querySelector('.ms-nav-menu');
+    if (submenu) {
+      if (!submenu.id) submenu.id = 'mobile-services-menu';
+      link.setAttribute('aria-controls', submenu.id);
+    }
     link.setAttribute('aria-haspopup', 'true');
     link.setAttribute('aria-expanded', 'false');
     link.addEventListener('click', event => {
-      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      if (!window.matchMedia('(max-width: 1180px)').matches) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      const dropdown = link.closest('.ms-nav-dropdown');
+      document.querySelectorAll('.ms-nav-dropdown.open').forEach(otherDropdown => {
+        if (otherDropdown === dropdown) return;
+        otherDropdown.classList.remove('open');
+        otherDropdown.querySelector(':scope > a')?.setAttribute('aria-expanded', 'false');
+      });
       const open = dropdown.classList.toggle('open');
       link.setAttribute('aria-expanded', String(open));
     }, true);
+    link.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !dropdown.classList.contains('open')) return;
+      event.preventDefault();
+      dropdown.classList.remove('open');
+      link.setAttribute('aria-expanded', 'false');
+      link.focus();
+    });
   });
   enableMobileServiceDropdown();
   if (!page) return;

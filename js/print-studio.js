@@ -63,6 +63,90 @@ const productNav = document.querySelector('.product-nav');
 const siteHeader = document.querySelector('.site-header');
 const siteHomeHref = siteHeader?.querySelector('.brand')?.getAttribute('href') || 'index.html';
 const siteRootUrl = new URL('.', new URL(siteHomeHref, document.baseURI));
+const serviceMenuItems = [
+  ['Print & publications', 'products/books/index.html'],
+  ['Packaging & labels', 'products/packaging/index.html'],
+  ['Invitations & gifts', 'products/invitations/index.html'],
+  ['MORE SERVICES', null],
+  ['Digital marketing', 'more-services/digital-marketing.html'],
+  ['Web development', 'more-services/web-development.html'],
+  ['App development', 'more-services/app-development.html'],
+  ['Content creation', 'more-services/content-creation.html'],
+  ['SEO', 'more-services/seo.html'],
+  ['UI/UX design', 'more-services/ui-ux.html'],
+  ['Brand identity', 'more-services/brand-identity.html'],
+  ['Analytics', 'more-services/analytics.html'],
+  ['Logo design', 'more-services/logo-design.html'],
+  ['Poster design', 'more-services/poster-design.html'],
+  ['Videography', 'more-services/videography.html'],
+  ['Brand promotion', 'more-services/brand-promotion.html'],
+  ['Social media handling', 'more-services/social-media-handling.html'],
+  ['Explore all services', 'more-services/index.html']
+];
+const installServicesDropdown = () => {
+  const nav = document.querySelector('.site-header .main-nav');
+  if (!nav) return;
+  const servicesLink = [...nav.querySelectorAll('a[href]')].find(link => link.textContent.trim().toLowerCase().startsWith('services'));
+  if (!servicesLink) return;
+
+  let dropdown = servicesLink.closest('.nav-dropdown');
+  if (!dropdown || dropdown.parentElement !== nav) {
+    dropdown = document.createElement('div');
+    servicesLink.replaceWith(dropdown);
+    dropdown.append(servicesLink);
+  }
+  dropdown.classList.add('nav-dropdown', 'ms-nav-dropdown');
+  servicesLink.textContent = 'Services';
+  servicesLink.setAttribute('aria-haspopup', 'true');
+  servicesLink.setAttribute('aria-expanded', 'false');
+  const caret = document.createElement('span');
+  caret.className = 'nav-caret';
+  caret.setAttribute('aria-hidden', 'true');
+  servicesLink.append(caret);
+
+  let submenu = dropdown.querySelector(':scope > .ms-nav-menu');
+  if (!submenu) {
+    submenu = document.createElement('div');
+    submenu.className = 'nav-submenu ms-nav-menu';
+    dropdown.querySelector(':scope > .nav-submenu')?.remove();
+    dropdown.append(submenu);
+  }
+  submenu.replaceChildren();
+  submenu.id = 'site-services-menu';
+  servicesLink.setAttribute('aria-controls', submenu.id);
+  serviceMenuItems.forEach(([label, path]) => {
+    if (!path) {
+      const heading = document.createElement('strong');
+      heading.textContent = label;
+      submenu.append(heading);
+      return;
+    }
+    const item = document.createElement('a');
+    item.href = new URL(path, siteRootUrl).href;
+    item.textContent = label;
+    if (path === 'more-services/index.html') item.className = 'ms-nav-all';
+    submenu.append(item);
+  });
+
+  if (!servicesLink.dataset.mobileDropdownBound) {
+    servicesLink.dataset.mobileDropdownBound = 'true';
+    servicesLink.addEventListener('click', event => {
+      if (!window.matchMedia('(max-width: 1180px)').matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const open = dropdown.classList.toggle('open');
+      servicesLink.setAttribute('aria-expanded', String(open));
+    }, true);
+    servicesLink.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !dropdown.classList.contains('open')) return;
+      event.preventDefault();
+      dropdown.classList.remove('open');
+      servicesLink.setAttribute('aria-expanded', 'false');
+      servicesLink.focus();
+    });
+  }
+};
+installServicesDropdown();
 const wishlistPageHref = new URL('wishlist.html', siteRootUrl).href;
 const createWishlistLink = (className, mobile = false) => {
   const link = document.createElement('a');

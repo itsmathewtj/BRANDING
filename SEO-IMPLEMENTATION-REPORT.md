@@ -6,7 +6,7 @@
 - Product, service, and supplementary-service pages render their main content and H1 through JavaScript. Their route-specific scripts already provide unique content and visible breadcrumbs; crawler rendering should be rechecked after major changes.
 - Product collection pages had generic repeated titles/descriptions. The project had no sitemap or robots file, no canonical/social metadata system, and inconsistent product-category labels.
 - The home page had two H1s. The second heading is now H2 with the same visual typography.
-- The product-detail renderer used Dubai as the production location and included an unverified Dubai street address and a different email. It now uses the published Ajman location, phone, and `info@edenday.ae`.
+- The product-detail renderer used Dubai as the production location and included an unverified Dubai street address and a different email. It now uses the published Ajman location, phone, and `info@edendaybranding.com`.
 - All 171 static HTML image tags had alt attributes; 114 were lazy-loaded, while only one had an explicit width. JavaScript-rendered hero images now use high fetch priority and asynchronous decoding. Core Web Vitals were not measured.
 - Existing company copy contains customer-count, years-in-business and rating claims. These have not been added to structured data; confirm them before reusing in new content.
 
@@ -45,7 +45,7 @@ Location references describe service coverage, not additional offices. No keywor
 
 ## Manual launch tasks
 
-1. Confirm that `https://edenday.ae` is the production origin. The repository had no domain/redirect configuration; the value was inferred from the published email address. If it differs, update `seo-config.json` and rerun the generator.
+1. The requested production origin is `https://www.edendaybranding.com`. Add and verify this hostname in Vercel, confirm its SSL certificate, and set the apex host to redirect to it before deploying the canonical metadata and redirect configuration.
 2. Configure permanent HTTPS and preferred-host redirects at the hosting provider. Submit the generated sitemap only after the domain is confirmed.
 3. Add real Google Search Console and Bing Webmaster verification tokens to `seo-config.json`, then rerun `scripts/build-seo.ps1`. Complete domain verification and submit the sitemap.
 4. Add a real GA4 or GTM ID only after consent/privacy configuration is decided. The form hands the enquiry to WhatsApp; record that as an outbound handoff, not a confirmed lead.

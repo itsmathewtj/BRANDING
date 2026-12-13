@@ -2,7 +2,7 @@
 
 ## Canonical domain
 
-`seo-config.json` is the single source for the canonical origin. It currently uses `https://edenday.ae`, based on the business email and site contact details; confirm that this domain is the public production domain before submitting the sitemap. Update the canonical tags, sitemap, robots.txt and llms.txt together if the verified domain differs. Configure the hosting provider to permanently redirect HTTP and any alternate hostnames to the canonical HTTPS host.
+`seo-config.json` is the single source for the canonical origin. The preferred production origin is `https://www.edendaybranding.com`. The Vercel project must have this hostname attached with a valid SSL certificate, and the apex hostname must redirect to it before publishing these canonical URLs. Keep canonical tags, sitemap, robots.txt and llms.txt aligned with this origin.
 
 Run `scripts/build-seo.ps1` from the repository root before deployment after adding or removing public HTML pages. It reads `seo-config.json`, refreshes per-page metadata and structured data, and rebuilds `sitemap.xml`, `robots.txt` and `llms.txt`.
 
@@ -13,7 +13,7 @@ Static page URLs retain their existing `.html` paths. Do not redirect these path
 1. Verify the canonical domain with DNS ownership verification where possible.
 2. Add the site in Google Search Console and Bing Webmaster Tools.
 3. Add the actual verification token in the relevant page `<head>` or DNS record. Keep actual tokens out of source control when possible.
-4. Submit `https://edenday.ae/sitemap.xml` after confirming the domain and deployment.
+4. Submit `https://www.edendaybranding.com/sitemap.xml` after confirming the domain and deployment.
 5. Inspect the home page, important service pages and product collections; review indexing reports and crawl errors regularly.
 6. Use Bing's IndexNow only after obtaining a site key and placing its key file at the required public path. No key is included in this project.
 
