@@ -34,8 +34,10 @@
   categoryList.innerHTML = Object.entries(catalog).map(([key, category]) => `
     <details class="catalog-category">
       <summary><span>${esc(category.label)}</span><i aria-hidden="true"></i></summary>
-      <button class="catalog-category-filter" type="button" data-category-filter="${esc(key)}">Show all ${categoryCounts[key]} <span aria-hidden="true">&rarr;</span></button>
-      <div class="catalog-category-links">${category.products.map(([slug, name]) => `<a href="products/${key}/${slug}.html">${esc(name)}</a>`).join('')}</div>
+      <div class="catalog-category-options">
+        <button class="catalog-category-filter" type="button" data-category-filter="${esc(key)}">Show all ${categoryCounts[key]} <span aria-hidden="true">&rarr;</span></button>
+        <div class="catalog-category-links">${category.products.map(([slug, name]) => `<a href="products/${key}/${slug}.html">${esc(name)}</a>`).join('')}</div>
+      </div>
     </details>`).join('');
 
   const matches = () => products.filter((product) => {

@@ -514,3 +514,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .site-header .main-nav .ms-nav-dropdown>a .nav-caret{display:inline-block;width:8px;height:8px;flex:none;margin:0 0 2px 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;font-size:0;line-height:0;transform:rotate(45deg);transition:transform .2s}
 @media(min-width:1181px){.site-header .main-nav .ms-nav-dropdown:hover>a .nav-caret,.site-header .main-nav .ms-nav-dropdown:focus-within>a .nav-caret{transform:rotate(225deg)}}
 @media(max-width:1180px){.site-header .main-nav .ms-nav-dropdown.open>a .nav-caret{transform:rotate(225deg)}.site-header .main-nav .ms-nav-dropdown:not(.open):focus-within>a .nav-caret{transform:rotate(45deg)}}
+/* Compact mobile-only navigation spacing; typography and colors remain unchanged. */
+@media(max-width:760px){
+ .site-header .main-nav.open{padding-top:8px!important}
+ .site-header .main-nav.open>a,.site-header .main-nav.open>.nav-dropdown>a{min-height:40px!important;padding-top:5px!important;padding-bottom:5px!important}
+ .site-header .main-nav.open .all-categories-button{height:36px!important;min-height:36px!important;margin-top:2px!important;margin-bottom:5px!important}
+ .site-header .main-nav.open .mobile-wishlist-link{min-height:42px!important;margin-bottom:6px!important}
+ .site-header .main-nav.open .ms-nav-dropdown.open>.ms-nav-menu{margin-top:2px!important;margin-bottom:10px!important;padding-top:6px!important;padding-bottom:6px!important;row-gap:0!important}
+ .site-header .main-nav.open .ms-nav-dropdown.open>.ms-nav-menu a{min-height:40px!important;padding-top:6px!important;padding-bottom:6px!important}
+}
